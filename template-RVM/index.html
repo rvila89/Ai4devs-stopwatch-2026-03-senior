@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Timer and Countdown</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; overflow-x: hidden; }
+        .display-container { 
+            background-color: #f8fafc; 
+            border: 5px solid #0f172a; 
+            border-radius: 40px;
+            min-height: 200px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+        /* Evita que los números bailen o se salgan */
+        .tabular-numbers { font-variant-numeric: tabular-nums; }
+        .hidden-section { display: none !important; }
+        .btn-shadow { box-shadow: 0 6px 0 #0f172a; transition: all 0.1s ease; }
+        .btn-shadow:active { transform: translateY(4px); box-shadow: 0 2px 0 #0f172a; }
+    </style>
+</head>
+<body class="bg-slate-100 min-h-screen flex items-center justify-center p-4">
+
+    <div id="app-shell" class="w-full max-w-2xl bg-white p-6 md:p-12 rounded-[60px] shadow-2xl relative border-8 border-white">
+        
+        <button id="nav-back-btn" class="hidden-section absolute top-8 left-8 flex items-center gap-2 font-bold text-slate-400 hover:text-slate-900 transition-colors uppercase text-xs tracking-tighter">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+            </svg>
+            Volver
+        </button>
+
+        <section id="section-menu" class="grid grid-cols-1 md:grid-cols-2 gap-8 py-10">
+            <div id="btn-goto-stopwatch" class="cursor-pointer group flex flex-col items-center p-8 bg-emerald-50 rounded-[40px] border-4 border-transparent hover:border-emerald-400 transition-all" tabindex="0">
+                <h2 class="text-3xl font-black mb-6 text-slate-800">Stopwatch</h2>
+                <div class="w-32 h-32 bg-[#7cfc00] rounded-full flex items-center justify-center border-4 border-black shadow-lg group-hover:scale-105 transition-transform">
+                    <svg viewBox="0 0 24 24" class="w-16 h-16 fill-black"><path d="M13 12V7h-2v7h6v-2h-4zm1-9h-4V1h4v2zm-2 18c-4.97 0-9-4.03-9-9s4.03-9 9-9 9 4.03 9 9-4.03 9-9 9z"/></svg>
+                </div>
+            </div>
+            <div id="btn-goto-countdown" class="cursor-pointer group flex flex-col items-center p-8 bg-orange-50 rounded-[40px] border-4 border-transparent hover:border-orange-400 transition-all" tabindex="0">
+                <h2 class="text-3xl font-black mb-6 text-slate-800">Countdown</h2>
+                <div class="w-32 h-32 bg-[#ff4500] rounded-full flex items-center justify-center border-4 border-black shadow-lg group-hover:scale-105 transition-transform">
+                    <svg viewBox="0 0 24 24" class="w-16 h-16 fill-black"><path d="M12 20l8-8h-5V4h-6v8H4z"/></svg>
+                </div>
+            </div>
+        </section>
+
+        <section id="section-setup" class="hidden-section flex flex-col items-center">
+            <div class="w-full display-container mb-8 px-4">
+                <div id="setup-timer-display" class="tabular-numbers text-6xl md:text-8xl font-black text-slate-300 tracking-tight">00:00:00</div>
+            </div>
+            <div id="numpad-grid" class="grid grid-cols-3 gap-3 w-full max-w-sm mb-6">
+                </div>
+            <div class="flex gap-4 w-full max-w-sm">
+                <button id="confirm-setup-btn" class="flex-1 bg-[#7cfc00] border-4 border-black py-4 rounded-2xl font-black text-xl btn-shadow uppercase">Set</button>
+                <button id="clear-setup-btn" class="flex-1 bg-slate-300 border-4 border-black py-4 rounded-2xl font-black text-xl btn-shadow uppercase">Clear</button>
+            </div>
+        </section>
+
+        <section id="section-exec" class="hidden-section flex flex-col items-center">
+            <div class="w-full display-container mb-10 relative px-4">
+                <div id="exec-main-digits" class="tabular-numbers text-6xl md:text-8xl font-black text-slate-900 tracking-tight">00:00:00</div>
+                <div id="exec-ms-digits" class="tabular-numbers text-xl md:text-2xl font-bold text-slate-500 mt-2">000</div>
+            </div>
+            <div class="flex flex-col md:flex-row gap-6 w-full">
+                <button id="primary-exec-btn" class="flex-1 bg-[#7cfc00] border-4 border-black py-6 rounded-[30px] font-black text-3xl btn-shadow uppercase tracking-widest">Start</button>
+                <button id="secondary-exec-btn" class="flex-1 bg-slate-400 border-4 border-black py-6 rounded-[30px] font-black text-3xl btn-shadow uppercase tracking-widest">Clear</button>
+            </div>
+        </section>
+
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
